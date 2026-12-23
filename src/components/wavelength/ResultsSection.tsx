@@ -12,9 +12,10 @@ import type { AnalysisResult } from '@/types/analysis';
 
 interface ResultsSectionProps {
   result: AnalysisResult;
+  showExportBar?: boolean;
 }
 
-export function ResultsSection({ result }: ResultsSectionProps) {
+export function ResultsSection({ result, showExportBar = true }: ResultsSectionProps) {
   const primaryICPs = result.icps.filter((icp) => icp.type === 'primary');
   const secondaryICPs = result.icps.filter((icp) => icp.type === 'secondary');
   const avoidICPs = result.icps.filter((icp) => icp.type === 'avoid');
@@ -22,7 +23,7 @@ export function ResultsSection({ result }: ResultsSectionProps) {
   return (
     <div className="space-y-8">
       {/* Export Bar */}
-      <ExportBar result={result} />
+      {showExportBar && <ExportBar result={result} />}
 
       {/* Website Analysis */}
       <section>
@@ -37,7 +38,7 @@ export function ResultsSection({ result }: ResultsSectionProps) {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <Users className="h-5 w-5 text-primary" />
-          <h2 className="text-xl font-semibold">Ideal Customer Profiles</h2>
+          <h2 className="text-3xl font-medium">Ideal Customer Profiles</h2>
           <div className="ml-auto">
             <SectionCopyButton getText={() => formatICPs(result.icps)} />
           </div>
@@ -88,7 +89,7 @@ export function ResultsSection({ result }: ResultsSectionProps) {
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Target className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold">Platform Targeting Strategy</h2>
+            <h2 className="text-3xl font-medium">Platform Targeting Strategy</h2>
             <div className="ml-auto">
               <SectionCopyButton getText={() => formatTargetingStrategy(result.targetingStrategy)} />
             </div>
@@ -115,7 +116,7 @@ export function ResultsSection({ result }: ResultsSectionProps) {
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Search className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold">Google Search Ads</h2>
+            <h2 className="text-3xl font-medium">Google Search Ads</h2>
             <div className="ml-auto">
               <SectionCopyButton getText={() => formatAdCopy(result.adCopy, result.searchAdCopy)} />
             </div>
@@ -133,7 +134,7 @@ export function ResultsSection({ result }: ResultsSectionProps) {
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Megaphone className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold">Ad Copy</h2>
+            <h2 className="text-3xl font-medium">Ad Copy</h2>
             <div className="ml-auto">
               <SectionCopyButton getText={() => formatAdCopy(result.adCopy, result.searchAdCopy)} />
             </div>

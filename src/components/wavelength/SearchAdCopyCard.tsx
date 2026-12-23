@@ -73,7 +73,7 @@ export function SearchAdCopyCard({ adGroup }: SearchAdCopyCardProps) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Search className="h-4 w-4 text-primary" />

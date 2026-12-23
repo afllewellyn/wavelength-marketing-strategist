@@ -18,15 +18,15 @@ const platformLabels: Record<string, string> = {
 };
 
 const funnelLabels: Record<string, { label: string; className: string }> = {
-  cold: { label: 'Cold Traffic', className: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' },
-  warm: { label: 'Warm Traffic', className: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200' },
-  retargeting: { label: 'Retargeting', className: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
+  cold: { label: 'Cold Traffic', className: 'bg-info/10 text-info' },
+  warm: { label: 'Warm Traffic', className: 'bg-warning/10 text-warning' },
+  retargeting: { label: 'Retargeting', className: 'bg-success/10 text-success' },
 };
 
 const audienceSuggestionLabels: Record<string, { label: string; className: string }> = {
-  'too-narrow': { label: 'Too Narrow', className: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' },
-  healthy: { label: 'Healthy Range', className: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
-  'too-broad': { label: 'Too Broad', className: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200' },
+  'too-narrow': { label: 'Too Narrow', className: 'bg-destructive/10 text-destructive' },
+  healthy: { label: 'Healthy Range', className: 'bg-success/10 text-success' },
+  'too-broad': { label: 'Too Broad', className: 'bg-warning/10 text-warning' },
 };
 
 const audienceTypeLabels: Record<string, string> = {
@@ -67,9 +67,9 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
   };
 
   return (
-    <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+    <Card className="border-border bg-card shadow-warm">
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Target className="h-5 w-5 text-primary" />
             Platform Targeting Strategy
@@ -134,7 +134,7 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
         {/* Meta Audience Selections (Meta only) — real selections resolved against Meta's Ads Manager library */}
         {strategy.platform === 'meta' && (strategy.metaAudience || strategy.metaAudienceError) && (
           <div className="space-y-3 rounded-lg border bg-background/50 p-4">
-            <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex flex-wrap items-center justify-between flex-wrap gap-2">
               <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
                 <Users className="h-4 w-4 text-primary" />
                 Meta Audience Selections
@@ -172,15 +172,15 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
                   {strategy.metaAudience?.map((selection, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between gap-3 rounded-md border bg-background px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-background px-3 py-2"
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
                         {selection.matched ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-green-600" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                         ) : (
-                          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+                          <AlertTriangle className="h-4 w-4 shrink-0 text-warning" />
                         )}
-                        <span className="text-sm font-medium text-foreground truncate">
+                        <span className="text-sm font-medium text-foreground break-words">
                           {selection.name}
                         </span>
                         <Badge variant="outline" className="text-[10px] shrink-0">
@@ -220,9 +220,9 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
                   {strategy.keywordMetrics?.map((metric, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between gap-3 rounded-md border bg-background px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-background px-3 py-2"
                     >
-                      <span className="text-sm font-medium text-foreground truncate font-mono">
+                      <span className="text-sm font-medium text-foreground break-words font-mono">
                         {metric.keyword}
                       </span>
                       <span className="text-xs text-muted-foreground shrink-0 flex gap-3">
@@ -261,15 +261,15 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
                   {strategy.youtubeAudience?.map((selection, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between gap-3 rounded-md border bg-background px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-background px-3 py-2"
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
                         {selection.matched ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-green-600" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                         ) : (
-                          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+                          <AlertTriangle className="h-4 w-4 shrink-0 text-warning" />
                         )}
-                        <span className="text-sm font-medium text-foreground truncate">
+                        <span className="text-sm font-medium text-foreground break-words">
                           {selection.name}
                         </span>
                         <Badge variant="outline" className="text-[10px] shrink-0">
@@ -424,12 +424,12 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
         </div>
 
         {/* Platform Notes */}
-        <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30 p-4 space-y-1">
-          <h4 className="text-sm font-semibold text-amber-800 dark:text-amber-200 flex items-center gap-1.5">
+        <div className="rounded-lg border border-border bg-secondary/60 p-4 space-y-1">
+          <h4 className="text-sm font-semibold text-primary flex items-center gap-1.5">
             <Lightbulb className="h-4 w-4" />
             Platform Tips
           </h4>
-          <p className="text-sm text-amber-700 dark:text-amber-300">{strategy.platformNotes}</p>
+          <p className="text-sm text-foreground">{strategy.platformNotes}</p>
         </div>
       </CardContent>
     </Card>

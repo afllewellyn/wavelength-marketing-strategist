@@ -4,6 +4,9 @@
 - [ ] Verify live Display/YouTube matched and unmatched audiences — Google returns `invalid_grant` during OAuth refresh; renew the Google Ads refresh token
 
 ## Done
+- [x] Apply duo-tone editorial theme and wave identity
+- [x] Add Executive Brief view with preserved inputs and sticky sharing
+- [x] Check all six platform report flows with controlled API responses; retained inputs and LinkedIn upload, errors/retry, clipboard, CSV contents and mobile layouts verified. Live external API calls unchanged and not re-tested in this design pass.
 - [x] QA Google Search flow end-to-end (analysis + live keyword demand render)
 - [x] QA Meta flow end-to-end (analysis + audience sizing render)
 - [x] Fix Meta matcher accepting unrelated interests (e.g. "Entertainment News") — now requires a shared keyword; redeployed and verified

@@ -17,9 +17,9 @@ const awarenessLabels: Record<string, string> = {
 
 export function WebsiteAnalysisCard({ analysis }: WebsiteAnalysisCardProps) {
   return (
-    <Card className="shadow-warm border-border/50 animate-slide-up">
+    <Card className="shadow-warm border-border animate-slide-up">
       <CardHeader className="pb-4">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <CardTitle className="flex items-center gap-2 text-xl">
               <Globe className="h-5 w-5 text-primary" />
@@ -67,7 +67,7 @@ export function WebsiteAnalysisCard({ analysis }: WebsiteAnalysisCardProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-2 border-t border-border/50">
+        <div className="flex flex-wrap gap-3 pt-2 border-t border-border">
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">Industry:</span>
             <span className="px-2.5 py-1 bg-secondary rounded-full text-sm font-medium">
@@ -83,7 +83,7 @@ export function WebsiteAnalysisCard({ analysis }: WebsiteAnalysisCardProps) {
         </div>
 
         {analysis.assumptions.length > 0 && (
-          <div className="p-4 bg-muted/50 rounded-lg border border-border/50">
+          <div className="p-4 bg-muted/50 rounded-lg border border-border">
             <h4 className="text-sm font-medium mb-2 text-muted-foreground">
               Assumptions Made
             </h4>

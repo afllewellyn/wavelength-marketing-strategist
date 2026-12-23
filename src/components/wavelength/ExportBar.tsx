@@ -31,7 +31,7 @@ export function ExportBar({ result }: ExportBarProps) {
   };
 
   return (
-    <div className="flex items-center gap-2 justify-end">
+    <div className="flex flex-wrap items-center gap-2 justify-end">
       <Button variant="outline" size="sm" onClick={handleCopyAll}>
         {copied ? <Check className="h-4 w-4 mr-1.5" /> : <Copy className="h-4 w-4 mr-1.5" />}
         {copied ? 'Copied' : 'Copy Full Report'}

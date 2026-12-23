@@ -1,19 +1,25 @@
-import { Radio } from 'lucide-react';
-
 export function Header() {
   return (
-    <header className="w-full py-8 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 rounded-xl bg-primary/10">
-            <Radio className="h-6 w-6 text-primary" />
+    <header className="relative overflow-hidden bg-primary text-primary-foreground">
+      <div className="relative mx-auto max-w-4xl px-6 py-10 sm:py-14">
+        <div className="mb-8 flex items-center justify-between border-b border-primary-foreground/20 pb-5">
+          <div className="flex items-center gap-3">
+            <svg viewBox="0 0 48 32" fill="none" className="h-8 w-12" aria-hidden="true">
+              <path d="M2 16h5l4-9 7 19 8-24 7 23 5-9h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-xs font-medium uppercase tracking-[0.3em]">Wavelength</span>
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight">Wavelength</h1>
+          <span className="hidden text-[10px] uppercase tracking-[0.2em] text-primary-foreground/70 sm:block">Clarity before the campaign</span>
         </div>
-        <p className="text-muted-foreground text-lg max-w-xl">
-          Your strategic marketing assistant. Analyze any website and get decision-ready 
-          audience insights and platform-native ad copy.
+        <h1 className="max-w-2xl font-display text-5xl font-normal leading-[1.05] text-primary-foreground sm:text-7xl">
+          Find your audience.<br /><span className="italic">Tune your strategy.</span>
+        </h1>
+        <p className="mt-6 max-w-lg text-sm leading-relaxed text-primary-foreground/75">
+          Your strategic marketing assistant. Analyze any website and get decision-ready audience insights and platform-native ad copy.
         </p>
+        <div className="mt-8 flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-primary-foreground/65">
+          <span className="h-px w-8 bg-primary-foreground/40" /> Strategic performance marketing &amp; GTM intelligence
+        </div>
       </div>
     </header>
   );

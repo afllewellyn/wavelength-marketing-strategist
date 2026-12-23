@@ -142,14 +142,15 @@ export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormP
   };
 
   return (
-    <Card className="shadow-warm border-border/50">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-xl">Start Your Analysis</CardTitle>
+    <Card className="shadow-none border-border">
+      <CardHeader className="pb-6 sm:p-8">
+        <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">01 / The starting point</p>
+        <CardTitle className="font-display text-3xl font-medium">Start Your Analysis</CardTitle>
         <CardDescription>
           Enter your website and product details to receive tailored marketing insights.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="sm:px-8 sm:pb-8">
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-5">
           <div className="space-y-2">
             <Label htmlFor="websiteUrl">Website URL *</Label>
@@ -184,7 +185,7 @@ export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormP
               value={selectedPlatform}
               onValueChange={(value: Platform) => setValue('platform', value)}
             >
-              <SelectTrigger className="bg-background">
+              <SelectTrigger id="platform" className="bg-background">
                 <SelectValue placeholder="Select a platform" />
               </SelectTrigger>
               <SelectContent>
@@ -214,10 +215,10 @@ export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormP
               ) : linkedinTitles.length > 0 ? (
                 <div className="flex items-center justify-between gap-2 rounded-md border bg-background px-3 py-2">
                   <span className="flex items-center gap-2 text-sm text-foreground">
-                    <Check className="h-4 w-4 text-green-600" />
+                    <Check className="h-4 w-4 text-success" />
                     {titleFileName} — {linkedinTitles.length} titles loaded
                   </span>
-                  <Button type="button" variant="ghost" size="sm" onClick={clearTitleFile}>
+                  <Button type="button" variant="ghost" size="sm" aria-label="Remove job-title file" onClick={clearTitleFile}>
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
@@ -234,7 +235,7 @@ export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormP
                 </div>
               )}
               {titleFileError && <p className="text-sm text-destructive">{titleFileError}</p>}
-              {titleFileWarning && <p className="text-sm text-amber-600">{titleFileWarning}</p>}
+              {titleFileWarning && <p className="text-sm text-warning">{titleFileWarning}</p>}
             </div>
           )}
 
@@ -257,7 +258,9 @@ export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormP
           >
             {isLoading ? (
               <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                <span className="wave-loader mr-3" aria-hidden="true">
+                  {Array.from({ length: 7 }, (_, i) => <span key={i} />)}
+                </span>
                 {currentStep === 'validating'
                   ? validatingMessages[selectedPlatform] || 'Validating targeting data...'
                   : stepMessages[currentStep] || 'Analyzing...'}

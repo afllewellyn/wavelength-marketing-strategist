@@ -21,7 +21,7 @@ function AdVariationBlock({ ad, index }: { ad: AdVariation; index: number }) {
   };
 
   return (
-    <div className="p-4 bg-muted/30 rounded-lg border border-border/50 space-y-3">
+    <div className="p-4 bg-muted/30 rounded-lg border border-border space-y-3">
       <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-medium text-muted-foreground px-2 py-0.5 bg-secondary rounded">
           Variation {index + 1}
@@ -67,7 +67,7 @@ function AdVariationBlock({ ad, index }: { ad: AdVariation; index: number }) {
 
 export function AdCopyCard({ adCopy }: AdCopyCardProps) {
   return (
-    <Card className="shadow-warm border-border/50 animate-slide-up">
+    <Card className="shadow-warm border-border animate-slide-up">
       <CardHeader className="pb-4">
         <div className="flex items-start justify-between gap-3">
           <div>

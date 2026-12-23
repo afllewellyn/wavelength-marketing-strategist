@@ -33,9 +33,9 @@ export function ICPCard({ icp }: ICPCardProps) {
   const Icon = config.icon;
 
   return (
-    <Card className={cn('shadow-warm border-border/50 animate-slide-up', config.borderClass)}>
+    <Card className={cn('shadow-warm border-border animate-slide-up', config.borderClass)}>
       <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <CardTitle className="text-lg flex items-center gap-2">
             <Icon className="h-5 w-5 text-muted-foreground" />
             {icp.name}
@@ -125,7 +125,7 @@ export function ICPCard({ icp }: ICPCardProps) {
         )}
 
         {/* Reasoning */}
-        <div className="pt-3 border-t border-border/50">
+        <div className="pt-3 border-t border-border">
           <p className="text-sm text-muted-foreground italic">{icp.reasoning}</p>
         </div>
       </CardContent>
