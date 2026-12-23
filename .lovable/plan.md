@@ -7,7 +7,7 @@ Pick "Google Display" in the form and get a Display-specific report: audiences c
 - A new **Google Display** option in the platform list.
 - **Targeting**: In-Market audiences, Affinity audiences, content topics, and placement/keyword themes. No Reddit, LinkedIn or Meta fields.
 - **Audience check**: each audience and topic is checked against Google Ads (the same check YouTube uses). Matches get a green mark, unmatched ones get the amber warning.
-- **Ad copy (Responsive Display Ads)** for each audience segment: 5 short headlines (30 characters max), 1 long headline (90 max), 5 descriptions (90 max), and the business name. Each line shows its character count.
+- **Ad copy (Responsive Display Ads)** that leads with the benefit to the audience, backed by evidence from the website or brief (for example a real outcome, feature or proof point, never an invented claim), for each audience segment: 5 short headlines (30 characters max), 1 long headline (90 max), 5 descriptions (90 max), and the business name. Each line shows its character count.
 - **Exports**: "Copy" and "Download CSV" include the Display audiences and ad copy.
 
 ## What stays the same
@@ -17,7 +17,7 @@ Pick "Google Display" in the form and get a Display-specific report: audiences c
 
 ## Steps
 1. Add the platform option and its loading message.
-2. Teach the strategist the Display rules: which audiences and topics to suggest, the RDA format and strict character limits.
+2. Teach the strategist the Display rules: which audiences and topics to suggest, the RDA format and strict character limits, with headlines leading on audience benefits drawn from the site or brief.
 3. Run the existing Google Ads audience check for Display too.
 4. Add a Display ad copy card with character counts.
 5. Add Display content to clipboard and CSV export.
