@@ -108,7 +108,7 @@ export function generateReportCSV(result: AnalysisResult): string {
     lines.push(row('Section', 'Name', 'Type', 'Matched', 'Category'));
     ts.youtubeAudience.forEach((s) => {
       lines.push(row(
-        'YouTube Audience Selection',
+        ts.platform === 'google_display' ? 'Google Display Audience Selection' : 'YouTube Audience Selection',
         s.name,
         s.type,
         s.matched ? 'Yes' : 'No',
@@ -119,7 +119,18 @@ export function generateReportCSV(result: AnalysisResult): string {
   }
 
   // Ad Copy
-  if (result.searchAdCopy && result.searchAdCopy.length > 0) {
+  if (result.displayAdCopy?.length) {
+    lines.push(row('Section', 'Audience Segment', 'Asset', 'Text', 'Char Count'));
+    result.displayAdCopy.forEach((group) => {
+      const add = (kind: string, asset: { text: string; charCount: number }) =>
+        lines.push(row('Display Ad', group.audienceSegment, kind, asset.text, String(asset.charCount)));
+      add('Business Name', group.businessName);
+      group.shortHeadlines.forEach((h) => add('Short Headline', h));
+      add('Long Headline', group.longHeadline);
+      group.descriptions.forEach((d) => add('Description', d));
+      lines.push(row('Display Ad', group.audienceSegment, 'Testing Notes', group.testingNotes, ''));
+    });
+  } else if (result.searchAdCopy && result.searchAdCopy.length > 0) {
     lines.push(row('Section', 'Audience Segment', 'Keywords', 'Headline/Description', 'Text', 'Char Count'));
     result.searchAdCopy.forEach((group) => {
       group.headlines.forEach((h) => {

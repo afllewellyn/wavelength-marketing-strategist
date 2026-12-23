@@ -60,16 +60,16 @@ export async function analyzeWebsite(input: AnalysisInput): Promise<AnalysisResu
     }
   }
 
-  if (input.platform === 'youtube') {
+  if (input.platform === 'youtube' || input.platform === 'google_display') {
     try {
       result.targetingStrategy.youtubeAudience = await estimateYoutubeAudience(
         result.targetingStrategy.interests,
         result.targetingStrategy.behaviors
       );
     } catch (youtubeError) {
-      console.error('YouTube audience validation failed:', youtubeError);
+      console.error('Google Ads audience validation failed:', youtubeError);
       result.targetingStrategy.youtubeAudienceError =
-        youtubeError instanceof Error ? youtubeError.message : 'YouTube audience validation unavailable';
+        youtubeError instanceof Error ? youtubeError.message : 'Google Ads audience validation unavailable';
     }
   }
 

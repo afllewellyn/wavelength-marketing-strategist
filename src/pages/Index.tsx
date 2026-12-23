@@ -28,7 +28,7 @@ const Index = () => {
         setState((prev) => (prev.isLoading ? { ...prev, currentStep: 'generating' } : prev));
       }, 5000)
     );
-    if (input.platform === 'meta' || input.platform === 'google' || input.platform === 'youtube') {
+    if (['meta', 'google', 'youtube', 'google_display'].includes(input.platform)) {
       timers.push(
         setTimeout(() => {
           setState((prev) => (prev.isLoading ? { ...prev, currentStep: 'validating' } : prev));

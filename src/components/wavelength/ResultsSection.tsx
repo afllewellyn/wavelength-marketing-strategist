@@ -3,6 +3,7 @@ import { WebsiteAnalysisCard } from './WebsiteAnalysisCard';
 import { ICPCard } from './ICPCard';
 import { AdCopyCard } from './AdCopyCard';
 import { SearchAdCopyCard } from './SearchAdCopyCard';
+import { DisplayAdCopyCard } from './DisplayAdCopyCard';
 import { TargetingStrategyCard } from './TargetingStrategyCard';
 import { ExportBar } from './ExportBar';
 import { SectionCopyButton } from './SectionCopyButton';
@@ -97,7 +98,20 @@ export function ResultsSection({ result }: ResultsSectionProps) {
       )}
 
       {/* Ad Copy - Platform Aware */}
-      {result.searchAdCopy && result.searchAdCopy.length > 0 ? (
+      {result.targetingStrategy.platform === 'google_display' && result.displayAdCopy?.length ? (
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Megaphone className="h-5 w-5 shrink-0 text-primary" />
+            <h2 className="text-xl font-semibold">Google Display Ads</h2>
+            <div className="ml-auto shrink-0">
+              <SectionCopyButton getText={() => formatAdCopy(result.adCopy, undefined, result.displayAdCopy)} />
+            </div>
+          </div>
+          <div className="space-y-4">
+            {result.displayAdCopy.map((group, i) => <DisplayAdCopyCard key={i} adGroup={group} />)}
+          </div>
+        </section>
+      ) : result.searchAdCopy && result.searchAdCopy.length > 0 ? (
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Search className="h-5 w-5 text-primary" />

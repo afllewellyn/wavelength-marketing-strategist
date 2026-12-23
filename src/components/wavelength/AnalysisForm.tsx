@@ -21,7 +21,7 @@ import type { AnalysisInput, Platform } from '@/types/analysis';
 const formSchema = z.object({
   websiteUrl: z.string().url('Please enter a valid URL').or(z.string().min(3, 'Please enter a website URL')),
   productDescription: z.string().min(10, 'Please provide at least 10 characters describing your product'),
-  platform: z.enum(['meta', 'tiktok', 'youtube', 'reddit', 'linkedin', 'google'] as const),
+  platform: z.enum(['meta', 'tiktok', 'youtube', 'reddit', 'linkedin', 'google', 'google_display'] as const),
   brandVoice: z.string().optional(),
 });
 
@@ -45,6 +45,7 @@ const platformLabels: Record<Platform, string> = {
   reddit: 'Reddit',
   linkedin: 'LinkedIn',
   google: 'Google Search',
+  google_display: 'Google Display',
 };
 
 const stepMessages: Record<string, string> = {
@@ -57,6 +58,7 @@ const validatingMessages: Partial<Record<Platform, string>> = {
   meta: 'Validating audience reach on Meta...',
   google: 'Checking real keyword demand...',
   youtube: 'Validating audience interests on Google Ads...',
+  google_display: 'Validating Display audiences on Google Ads...',
 };
 
 export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormProps) {

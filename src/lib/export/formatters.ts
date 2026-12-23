@@ -1,4 +1,4 @@
-import type { AnalysisResult, WebsiteAnalysis, ICP, TargetingStrategy, AdCopy, SearchAdGroup } from '@/types/analysis';
+import type { AnalysisResult, WebsiteAnalysis, ICP, TargetingStrategy, AdCopy, SearchAdGroup, DisplayAdGroup } from '@/types/analysis';
 
 const awarenessLabels: Record<string, string> = {
   'unaware': 'Unaware',
@@ -146,19 +146,32 @@ export function formatTargetingStrategy(strategy: TargetingStrategy): string {
   }
 
   if (strategy.youtubeAudience && strategy.youtubeAudience.length > 0) {
-    lines.push('', 'YouTube Audience Selections (from Google Ads audience catalogs):');
+    lines.push('', 'Google Ads Audience Selections (from Google Ads audience catalogs):');
     strategy.youtubeAudience.forEach((s) => {
       const status = s.matched ? (s.category ?? 'matched') : 'no match found';
       lines.push(`  [${s.matched ? '✓' : '⚠'}] (${s.type}) ${s.name}: ${status}`);
     });
   } else if (strategy.youtubeAudienceError) {
-    lines.push('', `YouTube Audience Validation: unavailable (${strategy.youtubeAudienceError})`);
+    lines.push('', `Google Ads Audience Validation: unavailable (${strategy.youtubeAudienceError})`);
   }
 
   return lines.join('\n');
 }
 
-export function formatAdCopy(adCopy: AdCopy[], searchAdCopy?: SearchAdGroup[]): string {
+export function formatDisplayAdCopy(groups: DisplayAdGroup[]): string {
+  const lines = ['Google Display Ads'];
+  groups.forEach((group) => {
+    lines.push('', `Audience: ${group.audienceSegment}`, `Business Name: ${group.businessName.text} (${group.businessName.charCount}/25)`, 'Short Headlines:');
+    group.shortHeadlines.forEach((h, i) => lines.push(`  ${i + 1}. ${h.text} (${h.charCount}/30)`));
+    lines.push(`Long Headline: ${group.longHeadline.text} (${group.longHeadline.charCount}/90)`, 'Descriptions:');
+    group.descriptions.forEach((d, i) => lines.push(`  ${i + 1}. ${d.text} (${d.charCount}/90)`));
+    if (group.testingNotes) lines.push(`Testing Notes: ${group.testingNotes}`);
+  });
+  return lines.join('\n');
+}
+
+export function formatAdCopy(adCopy: AdCopy[], searchAdCopy?: SearchAdGroup[], displayAdCopy?: DisplayAdGroup[]): string {
+  if (displayAdCopy?.length) return formatDisplayAdCopy(displayAdCopy);
   const lines = ['📝 AD COPY', '═'.repeat(40)];
 
   if (searchAdCopy && searchAdCopy.length > 0) {
@@ -214,7 +227,7 @@ export function formatFullReport(result: AnalysisResult): string {
     '',
     formatTargetingStrategy(result.targetingStrategy),
     '',
-    formatAdCopy(result.adCopy, result.searchAdCopy),
+    formatAdCopy(result.adCopy, result.searchAdCopy, result.displayAdCopy),
   ];
 
   return sections.join('\n');

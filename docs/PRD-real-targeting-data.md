@@ -4,12 +4,12 @@
 |---|---|
 | Status | **Phase 1 done for Meta; Phase 2 live for Google Search keyword demand (DataForSEO) and YouTube audience catalogs (Google Ads API).** Pinterest/TikTok not started. |
 | Owner | afllewellyn |
-| Last updated | 2026-09-22 |
+| Last updated | 2026-12-23 |
 | Branch | `claude/modest-rubin-agqp04` — [PR #3](https://github.com/afllewellyn/wavelength-marketing-strategist/pull/3) |
 
 ---
 
-## 0. Implementation status (2026-09-22)
+## 0. Implementation status (2026-12-23)
 
 **Meta — shipped.** `supabase/functions/estimate-meta-reach/index.ts`, merged to `main` (PR #2). It satisfies Goals 1, 2, and 5 of this PRD for Meta specifically:
 
@@ -34,6 +34,10 @@ Notes on what shipped:
 - `estimate-youtube-audience` — new. Refreshes a Google Ads OAuth access token per invocation (no token cache/`platform_tokens` table yet — fine at current traffic, see section 7.6), then resolves each interest/behavior against `user_interest` (AFFINITY/IN_MARKET taxonomy) with a `topic_constant` fallback, same bounding as Meta's function (12 terms/field, 100 chars). Uses the non-streaming `googleAds:search` endpoint rather than `searchStream` from section 5.4's curl example — same GAQL semantics, simpler response parsing for small bounded queries. **No reach estimate** — Explorer-tier access doesn't provide one (see section 5.4); only real catalog names and matched/unmatched status.
 - Both are wired into `analyzeWebsite()` exactly like Meta: fire only for their platform, never block the core report, UI panels added to `TargetingStrategyCard.tsx`, exports updated in `formatters.ts`/`csv.ts`.
 - **YouTube live status (2026-11-14)**: live. Four required secrets (`GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID`) are saved in Lovable and `estimate-youtube-audience` is republished without the developer token. Catalogs are loaded once per warm instance and matched locally with a stem-overlap matcher: exact match wins, otherwise a candidate must share most of the query's meaningful word stems, and generic or behavioral-modifier words (`equipment`, `services`, `frequent`, `attend`, `events`, `live`, …) cannot justify a match alone, so "Frequent attendees of scientific webinars" no longer resolves to "Frequently Attends Live Events". If the config is wrong, the function's error names the missing secret(s) (names only). Access level confirmed as Explorer on 2026-11-14 (production accounts reachable; Keyword Planner, Audience Insights and Reach Planner remain restricted). `DATAFORSEO_BASE` selects live vs sandbox keyword data.
+
+**Google Display — implemented and deployed (2026-12-23).** The form accepts `google_display`; the strategy separates Affinity/In-Market audiences, content topics, contextual keywords and placement themes. Display shares `estimate-youtube-audience` with YouTube and retains its existing meaningful-match rules. `displayAdCopy` supplies exactly five short headlines (30 characters), one long headline (90), five descriptions (90), and a business name (25); counts and lengths are enforced server-side. These are text assets, not a complete upload-ready image/logo set. Display assets and catalog results are supported by clipboard and CSV exports. All platforms now have shared benefit-first, source-backed copy rules, with no invented claims.
+
+**Verification (2026-12-23):** A live thermofisher.com Display report and a separate live Meta report completed. Display clipboard, section copy, CSV and phone layout were checked using the saved real result; 12 focused tests passed. The Google Ads catalog request currently fails during token refresh with `invalid_grant`. Display/YouTube show the unavailable fallback while keeping their reports. Renew the existing Google Ads refresh token before live matched/unmatched verification can be completed. No audience function or credentials were changed by this feature. Firecrawl scraping was updated to v2 because v1 has been retired.
 
 **Pinterest, TikTok, Reddit**: not started.
 

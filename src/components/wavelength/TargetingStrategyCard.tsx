@@ -14,6 +14,7 @@ const platformLabels: Record<string, string> = {
   reddit: 'Reddit Ads',
   linkedin: 'LinkedIn Ads',
   google: 'Google Ads',
+  google_display: 'Google Display Ads',
 };
 
 const funnelLabels: Record<string, { label: string; className: string }> = {
@@ -118,7 +119,7 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
               <Zap className="h-4 w-4 text-primary" />
-              Behaviors
+              {strategy.platform === 'google_display' ? 'Content Topics' : 'Behaviors'}
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {strategy.behaviors.map((behavior, i) => (
@@ -238,11 +239,11 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
         )}
 
         {/* YouTube Audience Selections — real interests/topics via the Google Ads API */}
-        {strategy.platform === 'youtube' && (strategy.youtubeAudience || strategy.youtubeAudienceError) && (
+        {['youtube', 'google_display'].includes(strategy.platform) && (strategy.youtubeAudience || strategy.youtubeAudienceError) && (
           <div className="space-y-3 rounded-lg border bg-background/50 p-4">
             <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
               <Youtube className="h-4 w-4 text-primary" />
-              YouTube Audience Selections
+              Google Ads Audience Selections
             </h4>
 
             {strategy.youtubeAudienceError ? (
@@ -288,7 +289,7 @@ export function TargetingStrategyCard({ strategy }: TargetingStrategyCardProps) 
 
         {/* Keywords (for Google/YouTube/Reddit only) */}
         {strategy.keywords && strategy.keywords.length > 0 && 
-         ['google', 'youtube', 'reddit'].includes(strategy.platform) && (
+         ['google', 'youtube', 'reddit', 'google_display'].includes(strategy.platform) && (
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground">Keywords</h4>
             <div className="flex flex-wrap gap-1.5">

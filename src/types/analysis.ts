@@ -1,4 +1,4 @@
-export type Platform = 'meta' | 'tiktok' | 'youtube' | 'reddit' | 'linkedin' | 'google';
+export type Platform = 'meta' | 'tiktok' | 'youtube' | 'reddit' | 'linkedin' | 'google' | 'google_display';
 
 export interface AnalysisInput {
   websiteUrl: string;
@@ -152,7 +152,22 @@ export interface AnalysisResult {
   targetingStrategy: TargetingStrategy;
   adCopy: AdCopy[];
   searchAdCopy?: SearchAdGroup[];  // For Google only
+  displayAdCopy?: DisplayAdGroup[]; // Google Display only
   scrapedContent?: string;
+}
+
+export interface DisplayText {
+  text: string;
+  charCount: number;
+}
+
+export interface DisplayAdGroup {
+  audienceSegment: string;
+  shortHeadlines: DisplayText[];
+  longHeadline: DisplayText;
+  descriptions: DisplayText[];
+  businessName: DisplayText;
+  testingNotes: string;
 }
 
 export interface AnalysisState {
