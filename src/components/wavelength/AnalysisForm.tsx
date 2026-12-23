@@ -147,7 +147,7 @@ export function AnalysisForm({ onSubmit, isLoading, currentStep }: AnalysisFormP
         <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">01 / The starting point</p>
         <CardTitle className="font-display text-3xl font-medium">Start Your Analysis</CardTitle>
         <CardDescription>
-          Enter your website and product details to receive tailored marketing insights.
+          Enter your website, product, and brand details to get tailored marketing insights.
         </CardDescription>
       </CardHeader>
       <CardContent className="sm:px-8 sm:pb-8">

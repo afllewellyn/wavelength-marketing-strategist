@@ -111,7 +111,7 @@ const Index = () => {
         {/* Keep the form mounted so all values and uploaded titles survive Edit Inputs. */}
         <div hidden={showBrief} className="space-y-6 pt-8 sm:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 ref={inputHeading} tabIndex={-1} className="text-2xl font-medium focus:outline-none">A clearer starting point.</h2>
+            <h2 ref={inputHeading} tabIndex={-1} className="text-2xl font-medium focus:outline-none">Get a clearer starting point while campaign planning.</h2>
             {state.result && !state.isLoading && (
               <Button variant="outline" size="sm" onClick={() => setShowBrief(true)}>
                 View Latest Brief <ArrowRight className="ml-2 h-4 w-4" />
