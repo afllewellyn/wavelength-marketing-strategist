@@ -21,9 +21,10 @@ Pick "Google Display" in the form and get a Display-specific report: audiences c
 2. Teach the strategist the Display rules: which audiences and topics to suggest, the RDA format and strict character limits, with headlines leading on audience benefits drawn from the site or brief.
 3. Run the existing Google Ads audience check for Display too.
 4. Add a Display ad copy card with character counts.
+5. Update the copy rules for all platforms: lead with an audience benefit, back each one with evidence from the site or brief, and invent no claims.
 6. Add Display content to clipboard and CSV export.
-7. Test: live check of the audience step, then a full Display report in the preview, then check copy and CSV.
-8. Update the roadmap and project notes.
+7. Test: live check of the audience step, then a full Display report plus one other platform (to confirm benefit-first copy) in the preview, then check copy and CSV.
+8. Update the roadmap and project notes, and save the benefit-first copy rule.
 
 ## Technical notes
 - `Platform` gets `'google_display'`. New `DisplayAdGroup { audienceSegment, shortHeadlines[5], longHeadline, descriptions[5], businessName, testingNotes }` on `AnalysisResult.displayAdCopy`.
